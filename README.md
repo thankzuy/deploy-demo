@@ -1,6 +1,6 @@
 # Deploy demo: from `git push` to a live HTTPS site
 
-![CI/CD](https://github.com/YOUR-USER/deploy-demo/actions/workflows/ci-cd.yml/badge.svg)
+[![CI/CD](https://github.com/thankzuy/deploy-demo/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/thankzuy/deploy-demo/actions/workflows/ci-cd.yml)
 
 A small web app with a complete, production-style deployment setup. Every push to `main`
 is tested, packaged as a Docker image, checked end to end, and deployed to an Ubuntu
@@ -9,7 +9,7 @@ server, with an automatic rollback if the new version isn't healthy.
 The app itself is deliberately tiny: a visit counter backed by PostgreSQL. The point is
 everything around it.
 
-**Live demo:** https://YOUR-DOMAIN
+<!-- Uncomment once the server is up: **Live demo:** https://YOUR-DOMAIN -->
 
 ## What it shows
 

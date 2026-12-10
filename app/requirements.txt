@@ -1,0 +1,4 @@
+# What the app needs to run. Pinned, so every build installs the same versions.
+fastapi==0.166.0
+uvicorn==0.56.0
+psycopg[binary]==3.3.10

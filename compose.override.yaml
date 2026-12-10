@@ -1,0 +1,5 @@
+# Local development only. Docker Compose adds this file automatically when you
+# run `docker compose` in this folder. The server never gets it.
+services:
+  app:
+    build: .

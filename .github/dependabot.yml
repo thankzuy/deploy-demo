@@ -1,0 +1,16 @@
+# Opens monthly pull requests to keep dependencies, the base image and
+# GitHub Actions up to date. CI tests each one before you merge it.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directories: ["/", "/app"]
+    schedule:
+      interval: monthly
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

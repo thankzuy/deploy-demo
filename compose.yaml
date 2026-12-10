@@ -1,0 +1,42 @@
+# Production setup: the app and its database.
+# The server gets only this file. Locally, compose.override.yaml is added on top.
+# Settings come from the .env file next to this one (see .env.example).
+name: deploy-demo
+
+services:
+  app:
+    image: ${APP_IMAGE:?set APP_IMAGE in .env}:${APP_TAG:?set APP_TAG in .env}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://app:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/app
+    ports:
+      # Only reachable from the server itself; Nginx forwards public traffic here.
+      # Never publish on all interfaces: Docker's published ports bypass the UFW firewall.
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    logging: &logging
+      driver: json-file
+      options: # rotate logs, so they can't fill the disk
+        max-size: "10m"
+        max-file: "3"
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: app
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    logging: *logging
+
+volumes:
+  db-data:

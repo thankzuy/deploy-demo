@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# SSH keys made while following the README must never be committed
+deploy_key
+deploy_key.pub

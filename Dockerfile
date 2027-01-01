@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- Stage 1: install dependencies into a virtual environment ----
-FROM python:3.13-slim AS build
+FROM python:3.15-slim AS build
 RUN python -m venv /venv
 ENV PATH="/venv/bin:$PATH"
 COPY app/requirements.txt /tmp/requirements.txt
@@ -9,7 +9,7 @@ RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
 # ---- Stage 2: the image that runs in production ----
 # Starts from a clean base, so pip and build leftovers don't ship.
-FROM python:3.13-slim
+FROM python:3.15-slim
 ENV PATH="/venv/bin:$PATH" \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
